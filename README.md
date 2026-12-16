@@ -200,6 +200,7 @@ Seluruh 14 file JSON di `.research/sluice-validation/results/` lulus validasi sk
 15. SEC Division of Trading and Markets No-Action Letter (Dec 11, 2025): https://www.sec.gov/files/tm/no-action/dtc-nal-121125.pdf
 
 **Klaster B — RWA Lending Demand & Infrastruktur 2026:**
+
 16. DefiLlama RWA Dashboard: https://defillama.com/rwa
 17. DefiLlama Morpho Blue & Docs: https://defillama.com/protocol/morpho-blue · https://docs.morpho.org/ · https://github.com/morpho-org/pre-liquidation
 18. DefiLlama Aave Horizon RWA: https://defillama.com/protocol/aave-horizon-rwa
