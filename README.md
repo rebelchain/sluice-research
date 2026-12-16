@@ -3,11 +3,11 @@
 **Tanggal Verifikasi:** 17 Desember 2026  
 **Periode Fokus Data:** Oktober - Desember 2026  
 **Cakupan:** 14 item riset (7 aset & inisiatif RWA Stellar Mainnet + 7 protokol lending & infrastruktur RWA 2026), seluruhnya lulus validasi skema ketat (`14/14 PASS` via `validate_json.py`) dan disinkronkan dengan 9 tangkapan layar bukti primer live (`17 Des 2026`).  
-**Kebijakan Integritas Data:** Setiap angka merujuk langsung ke sumber primer atau tangkapan layar live. Data yang tidak tersedia pada sumber primer ditandai eksplisit sebagai `UNVERIFIED` / `null`.
+**Kebijakan Integritas Data:** Zero-hallucination. Setiap angka merujuk langsung ke sumber primer atau tangkapan layar live. Data yang tidak tersedia pada sumber primer ditandai eksplisit sebagai `UNVERIFIED` / `null`.
 
 ---
 
-## Executive Summary & Tesis Produk Sluice
+## Bagian 1: Executive Summary & Tesis Produk Sluice
 
 ### Ringkasan Eksekutif
 
@@ -27,7 +27,7 @@ Jaringan Stellar telah bertransformasi menjadi salah satu pusat penerbitan Real-
 | **Kelompok B (Permissioned Institutional & H1 2027)**      | `auth_required: true` (Classic) atau `PermissionManager` allowlist (Soroban SEP-41), wajib whitelisted liquidator/solver                                                     | **Spiko eurSAFO/EUTBL** (`~$2.5B` di Stellar), **Franklin Templeton BENJI** (**`$1.160B`** live Horizon Mainnet), **DTCC DTS** (target **H1 2027**)                 | **`~$3.66B+`** live (ekspansi melampaui `$2.9B+`), plus potensi triliunan dari DTCC H1 2027                                 | **Fase Ekspansi (Whitelisted LP Gate):** Membutuhkan LP/meja OTC yang masuk daftar allowlist penerbit agar Sluice dapat mengeksekusi likuidasi atomik tanpa melanggar kontrol regulasi. |
 | **Catatan Audit Anomali (Excluded dari TAM Aktif)**        | Native SEP-41 Reg S permissioned                                                                                                                                             | **Realiz VuMe Bond 2030 (`TPT30`)**                                                                                                                                 | `$500M` nominal di RWA.xyz, tetapi audit Nov 2026 membuktikan **100% token di 1 dompet penerbit (`$0` investor eksternal)** | **Dikeluarkan dari TAM realistis:** Bukti penting mengapa analisis Sluice memisahkan _vanity nominal issuance_ dari likuiditas riil.                                                    |
 
-### Ringkasan Matriks Klaster A. 7 Aset & Inisiatif RWA Stellar Mainnet.
+### Ringkasan Matriks Klaster A (7 Aset & Inisiatif RWA Stellar Mainnet)
 
 | Item Klaster A                        | Issuer / Contract                                               | Mainnet Value (USD)                                                                                                                     | Tipe Issuance                 | Auth Req                       | Freeze                       | Clawback                     | DEX $100k Slippage                                                             | Redemption Window                                            | DeFi Collateral (USD)                                                        |
 | :------------------------------------ | :-------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------- | :----------------------------- | :--------------------------- | :--------------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------- | :--------------------------------------------------------------------------- |
@@ -41,11 +41,11 @@ Jaringan Stellar telah bertransformasi menjadi salah satu pusat penerbitan Real-
 
 ---
 
-## Bukti Demand Global & Stellar. Klaster B.
+## Bagian 2: Bukti Demand Global & Stellar (Klaster B)
 
 Permintaan pasar untuk meminjam stablecoin menggunakan kolateral RWA berimbal hasil (yield-bearing Treasuries & AAA CLOs) telah terbukti secara masif di ekosistem EVM dan mulai meledak di Stellar begitu aset yang kompatibel tersedia.
 
-### Ringkasan Matriks Klaster B. 7 Protokol Lending & Infrastruktur 2026.
+### Ringkasan Matriks Klaster B (7 Protokol Lending & Infrastruktur 2026)
 
 | Item Klaster B                      | Chain                                                           | RWA TVL (USD)                                                                    | Active Loans (USD)                                                  | Utilization / Metrik Utama                                                          | Mekanisme Likuidasi                                                                         | Gap di Stellar Soroban                                                                                            |
 | :---------------------------------- | :-------------------------------------------------------------- | :------------------------------------------------------------------------------- | :------------------------------------------------------------------ | :---------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------- |
@@ -75,7 +75,7 @@ _Gambar 3: Grafik RedStone (sumber RWA.xyz, DefiLlama, Templar on-chain; diambil
 
 ---
 
-## Verifikasi On-Chain Aset & Target User Stellar
+## Bagian 3: Verifikasi On-Chain Aset & Target User Stellar
 
 Pemeriksaan langsung di **StellarExpert (`17 Des 2026`)** terhadap dua aset terbesar Kelompok A (`USDY` dan `USTRY`) membuktikan bahwa keduanya **tidak** mengaktifkan `AUTH_REQUIRED`, sehingga secara teknis dapat diintegrasikan secara langsung oleh smart contract Soroban Sluice sejak hari pertama, sambil tetap menghormati flag `revocable` dan `clawback_enabled`.
 
@@ -104,7 +104,7 @@ _Gambar 5: StellarExpert live `USTRY` (`etherfuse.com`, diambil 17 Des 2026). Is
 
 ---
 
-## Bukti Pain Point Problem: Live Slippage & Weekend Gap
+## Bagian 4: Bukti Rasa Sakit Nyata (Live Slippage & Weekend Gap)
 
 Bagian ini membuktikan secara empiris bahwa pengguna dan protokol lending di Stellar saat ini **dipaksa memilih antara dua opsi yang sama-sama merugikan**: menelan slippage brutal di DEX, atau menunggu >1 hari (bahkan 48-72 jam saat akhir pekan) di jalur redemption primer.
 
@@ -133,7 +133,7 @@ _Gambar 9: Kutipan resmi Meridian 2026 Briefing — Redemption (diambil 17 Des 2
 
 ---
 
-## Arsitektur 4 Pihak, Trade-Off Jujur & Daftar Sumber Primer
+## Bagian 5: Arsitektur 4 Pihak, Trade-Off Jujur & Daftar Sumber Primer
 
 ### Arsitektur 4 Pihak Sluice di Stellar Soroban
 
@@ -181,7 +181,7 @@ Seluruh 14 file JSON di `.research/sluice-validation/results/` lulus validasi sk
 
 ---
 
-### Daftar Lengkap URL Sumber Primer Aktif
+### Daftar Lengkap URL Sumber Primer Aktif (Clickable)
 
 **Klaster A — RWA Stellar Mainnet & Penerbit:**
 
@@ -201,23 +201,7 @@ Seluruh 14 file JSON di `.research/sluice-validation/results/` lulus validasi sk
 14. Stellar Press Release — DTC Tokenization Service: https://stellar.org/press-releases/dtcs-tokenization-service-to-connect-with-the-stellar-public-blockchain
 15. SEC Division of Trading and Markets No-Action Letter (Dec 11, 2025): https://www.sec.gov/files/tm/no-action/dtc-nal-121125.pdf
 
-**Klaster B — RWA Lending Demand & Infrastruktur 2026:**
-
-16. DefiLlama RWA Dashboard: https://defillama.com/rwa
-17. DefiLlama Morpho Blue & Docs: https://defillama.com/protocol/morpho-blue · https://docs.morpho.org/ · https://github.com/morpho-org/pre-liquidation
-18. DefiLlama Aave Horizon RWA: https://defillama.com/protocol/aave-horizon-rwa
-19. Aave Labs Blog — Aave Horizon: https://aave.com/blog/aave-horizon-launches · https://aave.com/blog/how-aave-horizon-is-built-to-support-institutions
-20. Templar Protocol: https://www.templarfi.org · https://docs.templarfi.org
-21. DefiLlama Blend Pools V2 & Blend Docs: https://defillama.com/protocol/blend-pools-v2 · https://docs.blend.capital/ · https://github.com/blend-capital/blend-contracts-v2
-22. RedStone Settle Launch Blog (Apr 28, 2026): https://blog.redstone.finance/2026/04/28/redstone-settle-bringing-instant-settlement-to-real-world-assets-liquidations/
-23. RedStone Stellar RWA Research Report (Oct 2026): https://www.redstone.finance/research/next-phase-rwa-stellar-2026
-24. DefiLlama RedStone Oracles: https://defillama.com/oracles/RedStone
-25. Chainlink Data Feeds on Stellar Docs & CCIP: https://docs.chain.link/data-feeds/stellar/using-data-feeds · https://docs.chain.link/ccip
-26. Stellar Blog — Chainlink Data Feeds & Data Streams on Stellar (Oct 2026): https://stellar.org/blog/developers/ways-to-read-chainlink-prices-on-stellar-data-feeds-and-data-streams
-27. RWA.xyz Stellar Network Dashboard: https://app.rwa.xyz/networks/stellar
-28. Stellar Meridian 2026 Institutional Briefing (Primary): https://stellar.org/blog/foundation-news/meridian-2026-institutional-briefing
-29. Stellar Horizon Mainnet API Live (`BENJI`, `17 Des 2026`): https://horizon.stellar.org/assets?asset_code=BENJI&asset_issuer=GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5
-30. Stellar Horizon Mainnet API Live (`CETES` & `TESOURO`, `17 Des 2026`): https://horizon.stellar.org/assets?asset_code=CETES&asset_issuer=GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC · https://horizon.stellar.org/assets?asset_code=TESOURO&asset_issuer=GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC
+**Klaster B — RWA Lending Demand & Infrastruktur 2026:** 16. DefiLlama RWA Dashboard: https://defillama.com/rwa 17. DefiLlama Morpho Blue & Docs: https://defillama.com/protocol/morpho-blue · https://docs.morpho.org/ · https://github.com/morpho-org/pre-liquidation 18. DefiLlama Aave Horizon RWA: https://defillama.com/protocol/aave-horizon-rwa 19. Aave Labs Blog — Aave Horizon: https://aave.com/blog/aave-horizon-launches · https://aave.com/blog/how-aave-horizon-is-built-to-support-institutions 20. Templar Protocol: https://www.templarfi.org · https://docs.templarfi.org 21. DefiLlama Blend Pools V2 & Blend Docs: https://defillama.com/protocol/blend-pools-v2 · https://docs.blend.capital/ · https://github.com/blend-capital/blend-contracts-v2 22. RedStone Settle Launch Blog (Apr 28, 2026): https://blog.redstone.finance/2026/04/28/redstone-settle-bringing-instant-settlement-to-real-world-assets-liquidations/ 23. RedStone Stellar RWA Research Report (Oct 2026): https://www.redstone.finance/research/next-phase-rwa-stellar-2026 24. DefiLlama RedStone Oracles: https://defillama.com/oracles/RedStone 25. Chainlink Data Feeds on Stellar Docs & CCIP: https://docs.chain.link/data-feeds/stellar/using-data-feeds · https://docs.chain.link/ccip 26. Stellar Blog — Chainlink Data Feeds & Data Streams on Stellar (Oct 2026): https://stellar.org/blog/developers/ways-to-read-chainlink-prices-on-stellar-data-feeds-and-data-streams 27. RWA.xyz Stellar Network Dashboard: https://app.rwa.xyz/networks/stellar 28. Stellar Meridian 2026 Institutional Briefing (Primary): https://stellar.org/blog/foundation-news/meridian-2026-institutional-briefing 29. Stellar Horizon Mainnet API Live (`BENJI`, `17 Des 2026`): https://horizon.stellar.org/assets?asset_code=BENJI&asset_issuer=GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5 30. Stellar Horizon Mainnet API Live (`CETES` & `TESOURO`, `17 Des 2026`): https://horizon.stellar.org/assets?asset_code=CETES&asset_issuer=GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC · https://horizon.stellar.org/assets?asset_code=TESOURO&asset_issuer=GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC
 
 **Bukti Primer Tangkapan Layar Live (`17 Desember 2026`, terlampir di `.research/sluice-validation/evidence/`):**
 
