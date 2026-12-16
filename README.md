@@ -1,4 +1,6 @@
-# Laporan Riset Empiris Terverifikasi: Sluice (Compliant RWA Liquidation & Weekend T+0 Exit Engine di Stellar Soroban)
+# Sluice Research
+
+Compliant RWA Liquidation & Weekend T+0 Exit Engine di Stellar Soroban
 
 **Tanggal Verifikasi:** 17 Desember 2026  
 **Periode Fokus Data:** Oktober - Desember 2026  
@@ -7,7 +9,7 @@
 
 ---
 
-## Bagian 1: Executive Summary & Tesis Produk Sluice
+## Executive Summary & Tesis Produk Sluice
 
 ### Ringkasan Eksekutif
 
@@ -27,7 +29,7 @@ Jaringan Stellar telah bertransformasi menjadi salah satu pusat penerbitan Real-
 | **Kelompok B (Permissioned Institutional & H1 2027)**      | `auth_required: true` (Classic) atau `PermissionManager` allowlist (Soroban SEP-41), wajib whitelisted liquidator/solver                                                     | **Spiko eurSAFO/EUTBL** (`~$2.5B` di Stellar), **Franklin Templeton BENJI** (**`$1.160B`** live Horizon Mainnet), **DTCC DTS** (target **H1 2027**)                 | **`~$3.66B+`** live (ekspansi melampaui `$2.9B+`), plus potensi triliunan dari DTCC H1 2027                                 | **Fase Ekspansi (Whitelisted LP Gate):** Membutuhkan LP/meja OTC yang masuk daftar allowlist penerbit agar Sluice dapat mengeksekusi likuidasi atomik tanpa melanggar kontrol regulasi. |
 | **Catatan Audit Anomali (Excluded dari TAM Aktif)**        | Native SEP-41 Reg S permissioned                                                                                                                                             | **Realiz VuMe Bond 2030 (`TPT30`)**                                                                                                                                 | `$500M` nominal di RWA.xyz, tetapi audit Nov 2026 membuktikan **100% token di 1 dompet penerbit (`$0` investor eksternal)** | **Dikeluarkan dari TAM realistis:** Bukti penting mengapa analisis Sluice memisahkan _vanity nominal issuance_ dari likuiditas riil.                                                    |
 
-### Ringkasan Matriks Klaster A (7 Aset & Inisiatif RWA Stellar Mainnet)
+### Ringkasan Matriks Klaster A. 7 Aset & Inisiatif RWA Stellar Mainnet
 
 | Item Klaster A                        | Issuer / Contract                                               | Mainnet Value (USD)                                                                                                                     | Tipe Issuance                 | Auth Req                       | Freeze                       | Clawback                     | DEX $100k Slippage                                                             | Redemption Window                                            | DeFi Collateral (USD)                                                        |
 | :------------------------------------ | :-------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------- | :----------------------------- | :--------------------------- | :--------------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------- | :--------------------------------------------------------------------------- |
@@ -41,11 +43,11 @@ Jaringan Stellar telah bertransformasi menjadi salah satu pusat penerbitan Real-
 
 ---
 
-## Bagian 2: Bukti Demand Global & Stellar (Klaster B)
+## Bukti Demand Global & Stellar Klaster B
 
 Permintaan pasar untuk meminjam stablecoin menggunakan kolateral RWA berimbal hasil (yield-bearing Treasuries & AAA CLOs) telah terbukti secara masif di ekosistem EVM dan mulai meledak di Stellar begitu aset yang kompatibel tersedia.
 
-### Ringkasan Matriks Klaster B (7 Protokol Lending & Infrastruktur 2026)
+### Ringkasan Matriks Klaster B. 7 Protokol Lending & Infrastruktur 2026
 
 | Item Klaster B                      | Chain                                                           | RWA TVL (USD)                                                                    | Active Loans (USD)                                                  | Utilization / Metrik Utama                                                          | Mekanisme Likuidasi                                                                         | Gap di Stellar Soroban                                                                                            |
 | :---------------------------------- | :-------------------------------------------------------------- | :------------------------------------------------------------------------------- | :------------------------------------------------------------------ | :---------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------- |
@@ -75,7 +77,7 @@ _Gambar 3: Grafik RedStone (sumber RWA.xyz, DefiLlama, Templar on-chain; diambil
 
 ---
 
-## Bagian 3: Verifikasi On-Chain Aset & Target User Stellar
+## Verifikasi On-Chain Aset & Target User Stellar
 
 Pemeriksaan langsung di **StellarExpert (`17 Des 2026`)** terhadap dua aset terbesar Kelompok A (`USDY` dan `USTRY`) membuktikan bahwa keduanya **tidak** mengaktifkan `AUTH_REQUIRED`, sehingga secara teknis dapat diintegrasikan secara langsung oleh smart contract Soroban Sluice sejak hari pertama, sambil tetap menghormati flag `revocable` dan `clawback_enabled`.
 
@@ -104,7 +106,7 @@ _Gambar 5: StellarExpert live `USTRY` (`etherfuse.com`, diambil 17 Des 2026). Is
 
 ---
 
-## Bagian 4: Bukti Rasa Sakit Nyata (Live Slippage & Weekend Gap)
+## Pain Point Problem Evidenve. Live Slippage & Weekend Gap
 
 Bagian ini membuktikan secara empiris bahwa pengguna dan protokol lending di Stellar saat ini **dipaksa memilih antara dua opsi yang sama-sama merugikan**: menelan slippage brutal di DEX, atau menunggu >1 hari (bahkan 48-72 jam saat akhir pekan) di jalur redemption primer.
 
@@ -133,7 +135,7 @@ _Gambar 9: Kutipan resmi Meridian 2026 Briefing — Redemption (diambil 17 Des 2
 
 ---
 
-## Bagian 5: Arsitektur 4 Pihak, Trade-Off Jujur & Daftar Sumber Primer
+## Arsitektur 4 Pihak, Trade-Off Jujur & Daftar Sumber Primer
 
 ### Arsitektur 4 Pihak Sluice di Stellar Soroban
 
